@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meet Skywalker 4 · NexFerrum · V3</title>
+<meta property="og:title" content="Meet Skywalker 4 · NexFerrum">
+<meta property="og:image" content="https://nferrum-work-production.up.railway.app/meet-m4/v2/side.jpg">
+<style>
+*{box-sizing:border-box}body{background:#101310;color:#faf8ef;font:16px/1.5 system-ui;margin:0 auto;width:min(1140px,91vw)}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}header,footer{padding:24px 0;border-bottom:1px solid #394037}header b{letter-spacing:2px}small,header span{font:13px monospace;letter-spacing:1px;color:#ffad70}
+main{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:6%;padding:36px 0}video{display:block;width:100%;margin:auto;border-radius:14px;background:#070a08;max-height:78vh;aspect-ratio:9/16}h1{font-size:clamp(38px,5.3vw,75px);letter-spacing:-.055em;line-height:1.02;margin:16px 0}p,footer{color:#c3cabe}a{color:inherit;text-decoration:none}a:hover{color:#ffad70}img{width:100%;display:block;border-radius:10px;margin-bottom:10px}.row{justify-content:flex-start;margin:22px 0}.row button{cursor:pointer;color:inherit;background:transparent;border:1px solid #62685d;padding:11px 20px;font:bold 14px system-ui;border-radius:24px}.row button[aria-pressed=true]{color:#141611;background:#ffad70;border-color:#ffad70}.row a{text-decoration:underline}section{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:36px}section img{aspect-ratio:9/16;object-fit:cover}footer{border-top:1px solid #394037}h2{font-size:28px;letter-spacing:-1px}
+@media(max-width:720px){main{display:flex;flex-direction:column;gap:12px;padding:20px 0}main article{display:contents}h1{margin:0}main p{margin:0}main a.full{order:6;margin-top:12px}video{max-height:65svh}.row{order:5;margin:6px 0;gap:8px}.row button{padding:10px 15px}section{grid-template-columns:1fr;gap:20px}header{padding:16px 0}main small{display:none}}
+</style></head>
+<body><header><b>NEXFERRUM</b><span>AI01 / V3</span></header>
+<main><article><small>ORCHARD SERIES &nbsp; / &nbsp; 01</small><h1>Meet Skywalker 4</h1>
+<p>Томаш ставит последний ящик с яблоками, берёт пульт и отправляет Skywalker 4 по садовой дорожке.<br><small>ИИ-визуализация · Концепт в разработке</small></p>
+<div class="row"><button aria-pressed="true" data-r="9x16">9:16</button><button aria-pressed="false" data-r="4x5">4:5</button><a id="download" href="v3/9x16.mp4" download>Скачать MP4 ↓</a></div>
+<a class="full" href="v2/side.jpg"><img src="v2/side.jpg" alt="Удлинённая платформа Skywalker 4"><small>01 / ПЛАТФОРМА ↗</small></a></article>
+<video id="film" controls playsinline preload="metadata" poster="v2/start.jpg" src="v3/9x16.mp4"></video></main>
+<h2>От погрузки до выезда</h2>
+<section><a href="v2/load.jpg"><img loading="lazy" src="v2/load.jpg" alt="Томаш ставит последний из шести ящиков с яблоками">Погрузка ↗</a><a href="v2/control.jpg"><img loading="lazy" src="v2/control.jpg" alt="Томаш с пультом">Управление ↗</a><a href="v2/start.jpg"><img loading="lazy" src="v2/start.jpg" alt="Skywalker 4 в саду">Выезд с урожаем ↗</a></section>
+<footer>What would you move first?<a href="v2.html">Версия V2 ↗</a><a href="v1.html">Архив раскадровки V1 ↗</a></footer>
+<script>
+const v=document.querySelector('video'),buttons=document.querySelectorAll('button')
+buttons.forEach(b=>b.onclick=()=>{
+if(b.getAttribute('aria-pressed')==='true')return
+const pos=v.currentTime,playing=!v.paused,r=b.dataset.r
+buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+v.style.aspectRatio=r.replace('x','/')
+v.removeAttribute('poster')
+v.src=document.querySelector('#download').href='v3/'+r+'.mp4'
+v.onloadedmetadata=()=>{v.currentTime=Math.min(pos,v.duration);if(playing)v.play().catch(()=>{})}
+})
+</script></body></html>
